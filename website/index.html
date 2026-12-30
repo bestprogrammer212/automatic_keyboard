@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Keyboard Presser – Kostenloser Auto-Key-Presser &amp; Maus-Clicker für Windows</title>
+  <meta name="description" content="Automatic Keyboard Presser: Kostenloser, installierbarer Auto-Key-Presser und Maus-Clicker für Windows mit Hotkeys, Makros, mehreren Tasten, CPS-Einstellung und Profilen. Open Source auf GitHub." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.svg" alt="Logo" width="36" height="36" />
+        <span>Automatic<b>Keyboard</b>Presser</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#how">Anleitung</a>
+        <a href="#preview">App-Vorschau</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/bestprogrammer212/automatic_keyboard" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+      <button class="nav-burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="pill">🔥 100 % kostenlos · Open Source · Installierbar</span>
+        <h1>Automatic <span class="grad">Keyboard&nbsp;Presser</span></h1>
+        <p class="lead">
+          Der moderne Auto-Key-Presser &amp; Maus-Clicker für Windows: mehrere Tasten gleichzeitig,
+          einstellbare CPS, globale Hotkeys, Makro-Rekorder, Profile – alles in einem schönen dunklen Design.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/bestprogrammer212/automatic_keyboard/releases/latest" target="_blank" rel="noopener">⬇️ Jetzt herunterladen</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/bestprogrammer212/automatic_keyboard" target="_blank" rel="noopener">⭐ Quellcode auf GitHub</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="cpsCounter">0</b><span>CPS im Demo-Modus</span></div>
+          <div><b>50+</b><span>wählbare Tasten</span></div>
+          <div><b>0 €</b><span>für immer kostenlos</span></div>
+        </div>
+      </div>
+
+      <div class="hero-demo reveal">
+        <div class="window">
+          <div class="window-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <span class="window-title">Automatic Keyboard Presser v1.0.0</span>
+          </div>
+          <div class="window-body">
+            <div class="demo-tabs"><span class="active">⌨️ Key-Presser</span><span>🖱️ Maus</span><span>🎬 Makros</span></div>
+            <div class="demo-row"><span class="led on"></span> Leertaste <em>100 ms · 10.0/s</em> <b class="mini-btn stop">⏹</b></div>
+            <div class="demo-row"><span class="led on"></span> F <em>50 ms · 20.0/s</em> <b class="mini-btn stop">⏹</b></div>
+            <div class="demo-row"><span class="led"></span> E <em>250 ms · 4.0/s</em> <b class="mini-btn">▶</b></div>
+            <div class="kbd-demo" id="kbdDemo" aria-hidden="true"></div>
+            <div class="demo-status">🔴 3 Jobs aktiv · Hotkey F6 = Start/Stopp · F8 = PANIC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="reveal">Alles, was ein guter <span class="grad">Auto-Key-Presser</span> braucht</h2>
+      <p class="section-sub reveal">Viele Funktionen, ein Fenster – ohne Werbung, ohne Abo.</p>
+      <div class="grid features-grid">
+        <article class="card reveal">
+          <div class="icon">⌨️</div>
+          <h3>Mehrere Tasten gleichzeitig</h3>
+          <p>Füge beliebig viele Tasten hinzu – jede mit eigenem Intervall in Millisekunden, eigener CPS-Anzeige und Jitter. Starte/stoppe einzeln oder alle auf einmal.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🖱️</div>
+          <h3>Maus-Clicker inklusive</h3>
+          <p>Links, Rechts oder Mitte – Einfach- oder Doppelklick, an der aktuellen Mausposition oder an festen X/Y-Koordinaten. Plus Mausrad-Scrollen in beide Richtungen.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🎯</div>
+          <h3>Globale Hotkeys</h3>
+          <p>Start/Stopp per frei wählbarer Hotkey-Taste (z. B. F6) – funktioniert auch in Spielen und Vollbild-Anwendungen. Extra PANIC-Taste stoppt sofort alles.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🎬</div>
+          <h3>Makro-Rekorder &amp; -Player</h3>
+          <p>Nimm komplexe Abläufe aus Tastatur + Maus + Scroll auf, spiele sie in Schleifen oder mit höherer Geschwindigkeit wieder ab und speichere sie als Makro.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">⚡</div>
+          <h3>CPS &amp; Millisekunden genau</h3>
+          <p>Intervall sekundengenau in ms einstellbar – von 1 ms (20 000+ Anschläge/s) bis zu mehreren Minuten. Live-CPS-Anzeige inklusive.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🎲</div>
+          <h3>Zufalls-Jitter</h3>
+          <p>Optional bis zu ±100 % Jitter auf jedes Intervall – so wirken die Eingaben menschlicher und unregelmäßiger.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">👤</div>
+          <h3>Profile speichern</h3>
+          <p>Speichere komplette Setups (Tasten, Intervalle, Einstellungen) als Profil und lade sie mit einem Klick – perfekt für verschiedene Spiele oder Aufgaben.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🗔</div>
+          <h3>Tray-Modus &amp; Autostart</h3>
+          <p>Läuft unauffällig im System-Tray, kann mit Windows starten, bleibt optional immer im Vordergrund und lässt sich per Deinstaller sauber entfernen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW ===================== -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <h2 class="reveal">In <span class="grad">3 Schritten</span> startklar</h2>
+      <div class="grid steps">
+        <article class="card step reveal"><span class="step-n">1</span><h3>Installieren</h3><p>Setup herunterladen, ausführen, fertig. Die App installiert sich mit Startmenü- und Desktop-Verknüpfung und Deinstaller.</p></article>
+        <article class="card step reveal"><span class="step-n">2</span><h3>Taste &amp; Intervall wählen</h3><p>Taste aus der Liste wählen oder per „🎯 Erfassen“ drücken, Intervall in ms einstellen, „➕ Hinzufügen“ klicken.</p></article>
+        <article class="card step reveal"><span class="step-n">3</span><h3>Starten – per Klick oder Hotkey</h3><p>„▶ Start“ drücken oder deinen globalen Hotkey (Standard F6) – egal welches Fenster gerade aktiv ist.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PREVIEW ===================== -->
+  <section class="section" id="preview">
+    <div class="container">
+      <h2 class="reveal">Sieht nicht nur gut aus – <span class="grad">funktioniert auch so</span></h2>
+      <p class="section-sub reveal">Dunkles, klares Design mit Live-Status, CPS-Anzeige und Panic-Button.</p>
+      <div class="preview reveal">
+        <div class="window big">
+          <div class="window-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <span class="window-title">Automatic Keyboard Presser — Key-Presser-Tab</span>
+          </div>
+          <div class="window-body mock">
+            <div class="mock-head">
+              <span class="mock-logo">⌨️</span>
+              <div><b>Automatic Keyboard Presser</b><small>Version 1.0.0 · Tastatur- &amp; Maus-Automatisierung</small></div>
+              <span class="mock-panic">⏹ PANIC</span>
+            </div>
+            <div class="demo-tabs"><span class="active">⌨️ Key-Presser</span><span>🖱️ Maus-Clicker</span><span>🎬 Makros</span><span>⚙️ Einstellungen</span></div>
+            <div class="mock-add">Taste: <b>Leertaste ▾</b> &nbsp;🎯 Erfassen &nbsp; Intervall: <b>100 ms</b> &nbsp; Jitter: <b>10 %</b> &nbsp; <span class="mini-btn add">➕ Hinzufügen</span></div>
+            <div class="mock-table">
+              <div class="mock-tr head"><span>Status</span><span>Taste</span><span>Intervall</span><span>CPS</span><span>Aktion</span></div>
+              <div class="mock-tr"><span class="led on"></span><span>Leertaste</span><span>100 ms</span><span class="cps">10.0/s</span><span class="mini-btn stop">⏹ Stopp</span></div>
+              <div class="mock-tr"><span class="led on"></span><span>F</span><span>50 ms</span><span class="cps">20.0/s</span><span class="mini-btn stop">⏹ Stopp</span></div>
+              <div class="mock-tr"><span class="led on"></span><span>Strg</span><span>200 ms</span><span class="cps">5.0/s</span><span class="mini-btn stop">⏹ Stopp</span></div>
+              <div class="mock-tr"><span class="led"></span><span>E</span><span>250 ms</span><span class="cps">4.0/s</span><span class="mini-btn">▶ Start</span></div>
+            </div>
+            <div class="mock-foot"><span class="mini-btn go">▶ Alle starten</span><span class="mini-btn stop">⏹ Alle stoppen</span><span class="mock-hotkeys">⌨️ &lt;f6&gt; · 🖱️ &lt;f7&gt; · ⏹ &lt;f8&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DOWNLOAD ===================== -->
+  <section class="section section-alt" id="download">
+    <div class="container">
+      <h2 class="reveal">Jetzt <span class="grad">herunterladen</span></h2>
+      <p class="section-sub reveal">Installierbare Version für Windows 10 &amp; 11 (64-Bit).</p>
+      <div class="download-card reveal">
+        <div class="dl-icon">⌨️</div>
+        <div class="dl-info">
+          <h3>Automatic Keyboard Presser v1.0.0</h3>
+          <p>Windows 10/11 (x64) · Setup mit Deinstaller, Startmenü- &amp; Desktop-Verknüpfung · MIT-Lizenz</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="https://github.com/bestprogrammer212/automatic_keyboard/releases/latest" target="_blank" rel="noopener">⬇️ Setup.exe herunterladen</a>
+      </div>
+      <details class="build-box reveal">
+        <summary>🛠️ Selbst aus dem Quellcode bauen</summary>
+        <pre><code>git clone https://github.com/bestprogrammer212/automatic_keyboard.git
+cd automatic_keyboard
+installer\build_exe.bat                 REM baut dist\AutomaticKeyboardPresser.exe
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\installer.iss   REM baut den Setup</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section" id="faq">
+    <div class="container container-narrow">
+      <h2 class="reveal">Häufige <span class="grad">Fragen</span></h2>
+      <div class="faq reveal">
+        <details open>
+          <summary>Ist die App kostenlos?</summary>
+          <p>Ja – 100 % kostenlos und Open Source (MIT-Lizenz). Quellcode, Issues und Pull Requests sind auf GitHub willkommen.</p>
+        </details>
+        <details>
+          <summary>Ist das eine portable Version?</summary>
+          <p>Nein – du bekommst einen richtigen Installer (Setup.exe) mit Deinstaller, Startmenü-Eintrag und optionaler Desktop-Verknüpfung. Aus dem Quellcode kannst du dir aber auch eine einzelne EXE bauen.</p>
+        </details>
+        <details>
+          <summary>Funktionieren die Hotkeys auch in Spielen/Vollbild?</summary>
+          <p>Ja. Die globalen Hotkeys (Standard F6/F7/F8, frei wählbar) werden systemweit abgefangen und starten/stoppen die Automatisierung – auch wenn ein anderes Fenster aktiv ist.</p>
+        </details>
+        <details>
+          <summary>Wie schnell kann die App drücken/klicken?</summary>
+          <p>Das Intervall ist in Millisekunden einstellbar – theoretisch ab 1 ms. In der Praxis hängt die maximale Rate vom Spiel bzw. der Anwendung ab, die die Eingaben empfängt.</p>
+        </details>
+        <details>
+          <summary>Wofür darf ich die App nutzen?</summary>
+          <p>Für eigene Anwendungen, repetitive Büroaufgaben, Barrierefreiheit und Spiele, deren Regeln Automatisierung erlauben. Bitte beachte die Nutzungsbedingungen von Spielen/Anbietern und setze die App nicht ein, um andere zu benachteiligen oder Regeln zu umgehen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="Logo" width="30" height="30" /><span>Automatic<b>Keyboard</b>Presser</span></a>
+      <p>© <span id="year">2025</span> bestprogrammer212 · Open Source unter MIT-Lizenz</p>
+      <div class="footer-links">
+        <a href="https://github.com/bestprogrammer212/automatic_keyboard" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/bestprogrammer212/automatic_keyboard/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/bestprogrammer212/automatic_keyboard/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

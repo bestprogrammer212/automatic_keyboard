@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build-Artefakte
+build/
+dist/
+dist-installer/
+*.spec
+*.exe
+*.ico
+
+# IDE
+.idea/
+.vscode/

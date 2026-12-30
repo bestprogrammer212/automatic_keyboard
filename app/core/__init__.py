@@ -1,0 +1,1 @@
+"""Kern-Module der Anwendung."""
